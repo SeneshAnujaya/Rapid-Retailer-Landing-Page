@@ -67,7 +67,7 @@ export default function TrustStats() {
     <section ref={sectionRef} className="py-20 bg-gradient-to-b from-bg-light to-white relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-accent/5 pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* <div ref={statsRef} className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+        <div ref={statsRef} className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
           {STATS.map((stat, i) => (
             <div key={i} className="text-center">
               <div className="text-3xl sm:text-4xl font-bold text-primary mb-1">
@@ -80,7 +80,7 @@ export default function TrustStats() {
               <p className="text-slate-600 font-medium text-sm sm:text-base">{stat.label}</p>
             </div>
           ))}
-        </div> */}
+        </div>
         {/* <p className="text-center text-slate-500 text-sm font-medium mb-6">Trusted by leading brands across sectors</p> */}
         {/* <div ref={logosRef} className="flex flex-wrap justify-center gap-8 sm:gap-12 opacity-80">
           {LOGOS.map((name, i) => (

@@ -1,21 +1,34 @@
+import NeiraLogo from '../assets/neira.png';
+import MrKottuLogo from '../assets/mrkottulogo.png';
+
 const brands = [
-  "/logos/google.svg",
-  "/logos/microsoft.svg",
-  "/logos/amazon.svg",
-  "/logos/meta.svg",
-  "/logos/netflix.svg",
-  "/logos/spotify.svg",
+  // "/logos/google.svg",
+  // "/logos/microsoft.svg",
+  // "/logos/amazon.svg",
+  // "/logos/meta.svg",
+  // "/logos/netflix.svg",
+  // "/logos/spotify.svg",
+  NeiraLogo,
+  MrKottuLogo,
+    NeiraLogo,
+  MrKottuLogo,
+    NeiraLogo,
+  MrKottuLogo,
+    NeiraLogo,
+  MrKottuLogo
 ];
+
+
 
 const BrandSection = () => {
   return (
-    <section className="relative overflow-hidden py-16">
+    <section className="relative overflow-hidden py-12">
       {/* Title */}
-      <div className="mb-10 text-center">
+      {/* <div className="mb-10 text-center">
         <p className="text-sm font-medium text-sky-400">
           Trusted by modern teams
         </p>
-      </div>
+      </div> */}
 
       {/* Marquee */}
       <div className="relative overflow-hidden">
@@ -30,12 +43,12 @@ const BrandSection = () => {
           {[...brands, ...brands].map((logo, i) => (
             <div
               key={i}
-              className="flex w-[16.666%] items-center justify-center border"
+              className="flex w-[16.666%] items-center justify-center"
             >
               <img
                 src={logo}
                 alt="brand"
-                className="h-10 opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"
+                className="h-8 opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"
               />
             </div>
           ))}
