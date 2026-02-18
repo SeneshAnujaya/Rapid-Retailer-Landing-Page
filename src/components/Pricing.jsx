@@ -1,14 +1,51 @@
 import { useState, useRef, useEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import TitleChip from './TitleChip';
+import { BadgeDollarSign, DollarSign } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger)
 
+const ESSENTIAL_FEATURES = [
+  "Sales Management (Cash, Card, Bank Transfer & Credit)",
+  "Inventory Management with Serial Tracking",
+  "Customer & Supplier Management",
+  "Purchase & Supplier Return Management",
+  "Sales Returns & Bill Hold Option",
+  "Expense Management",
+  "Cash In / Out & Payment Tracking",
+  "30+ Business Reports (Sales, Inventory, Accounting & More)"
+];
+
+const BUSINESS_FEATURES = [
+  "Everything in Essential",
+  "Full Accounting Module (Ledger, Trial Balance, Balance Sheet)",
+  "Wholesale & Delivery Order Management",
+  "Customer Quotations & Performa Invoices",
+  "Sales Rep Management (Auto Commission Calculation)",
+  "Multiple Inventory Locations & Transfers",
+  "VAT Management & Accounts Payable/Receivable",
+  "Mobile Billing App Option"
+];
+
+const PREMIUM_FEATURES = [
+  "Everything in Business",
+  "Multi-Branch Management (Centralized System)",
+  "Customer Loyalty Point System",
+  "Payroll Management (Salary, Attendance, Advances)",
+  "Recurring Transactions",
+  "Fixed Asset Management",
+  "Multi-Branch Accounting & Consolidated Reports",
+  "Advanced Reporting (Sales Rep, Payroll & Branch Reports)"
+];
+
 const PLANS = [
-  { name: 'Starter', tagline: 'Small shops', price: 29, period: 'month', features: ['1 register', 'Basic billing', 'Email support'] },
-  { name: 'Business', tagline: 'Most popular', price: 79, period: 'month', featured: true, features: ['Multi-user', 'Inventory + reports', 'Priority support', 'API access'] },
-  { name: 'Enterprise', tagline: 'Custom', price: null, period: null, features: ['Multi-branch', 'Dedicated support', 'SLA', 'Custom integrations'] },
+  { name: 'Essential', tagline: 'Perfect for small businesses', price: '4,000', annualPrice: '36,000', setupFee:'10,000', period: 'month', features: [...ESSENTIAL_FEATURES] },
+  { name: 'Business', tagline: 'Perfect for growing businesses', price: '6,000', annualPrice: '54,000', setupFee:'15,000', period: 'month', featured: true, features: [...BUSINESS_FEATURES] },
+  { name: 'Premium', tagline: 'Best for multi-branch businesses', price: '10,000', annualPrice: '90,000', setupFee:'15,000', period: 'month', features: [...PREMIUM_FEATURES] },
 ]
+
+
 
 export default function Pricing() {
   const [yearly, setYearly] = useState(false)
@@ -29,8 +66,9 @@ export default function Pricing() {
   return (
     <section id="pricing" className="py-24 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="text-primary font-semibold text-sm uppercase tracking-widest text-center mb-3">Pricing</p>
-        <h2 className="text-3xl sm:text-4xl font-bold text-dark text-center mb-4">Plans for every budget</h2>
+        {/* <p className="text-primary font-semibold text-sm uppercase tracking-widest text-center mb-3">Pricing</p> */}
+         <TitleChip title="Pricing" icon={<BadgeDollarSign className="w-5 h-5" />} white={true}/>
+        <h2 className="text-3xl sm:text-4xl font-bold text-dark text-center mb-2">Plans for every budget</h2>
         <p className="text-slate-600 text-center max-w-2xl mx-auto mb-10">Whether you’re a small shop or a large chain, we have a plan that’s right for you.</p>
 
         <div className="flex justify-center mb-14">
@@ -52,7 +90,7 @@ export default function Pricing() {
               />
             </span>
             <span className={yearly ? 'text-primary font-semibold' : ''}>Yearly</span>
-            <span className="text-xs text-slate-500 hidden sm:inline">Save 20%</span>
+            <span className="text-xs text-slate-500 hidden sm:inline">Save 25%</span>
           </button>
         </div>
 
@@ -76,8 +114,8 @@ export default function Pricing() {
               <div className="mt-6 mb-6">
                 {plan.price != null ? (
                   <>
-                    <span className="text-4xl font-extrabold text-dark">${yearly ? Math.round(plan.price * 0.8) : plan.price}</span>
-                    <span className="text-slate-500">/{plan.period}</span>
+                    <span className="text-4xl font-extrabold text-slate-800 mr-1">{yearly ? plan.annualPrice : plan.price}</span><span className='text-slate-400 font-normal text-normal'>/ LKR</span>
+                    <p className="text-slate-500 text-[0.85rem] mt-1">One-Time Setup Fee <span className='text-primary font-semibold'>{plan.setupFee}LKR</span></p>
                   </>
                 ) : (
                   <span className="text-2xl font-bold text-dark">Custom</span>
@@ -85,7 +123,7 @@ export default function Pricing() {
               </div>
               <ul className="space-y-3 mb-8">
                 {plan.features.map((f, j) => (
-                  <li key={j} className="flex items-center gap-2 text-slate-600 text-sm">
+                  <li key={j} className="flex items-center gap-2 text-slate-600 text-[0.85rem]">
                     <span className="text-primary">✓</span> {f}
                   </li>
                 ))}

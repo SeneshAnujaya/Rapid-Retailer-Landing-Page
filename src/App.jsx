@@ -32,8 +32,9 @@ export default function App() {
         <AdvancedModules />
         <Integrations />
         <Pricing />
+         <FinalCTA />
         <FAQ />
-        <FinalCTA />
+       
         <Footer />
       </main>
     </>

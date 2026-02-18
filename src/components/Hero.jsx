@@ -3,7 +3,8 @@ import gsap from 'gsap'
 import { ArrowUpRightFromCircle, CalendarArrowUp } from 'lucide-react'
 import Button from './Button';
 import Dashboard from '../assets/rapiddashboard.png';
-import Billing from '../assets/rapidBilling.png'
+import Billing from '../assets/rapidBilling.png';
+import RestaurantBilling from '../assets/restaurantBilling.png';
 import MouseBlob from './MouseBlob';
 import { Typewriter } from 'react-simple-typewriter'
 
@@ -48,75 +49,75 @@ export default function Hero() {
   const charsBrand = brandName.split('')
   const charsEnd = headlineEnd.split('')
 
-  const dashboards = [Dashboard, Billing];
+  const dashboards = [Dashboard, Billing, RestaurantBilling];
   const [activeIndex, setActiveIndex] = useState(0);
   const imageRef = useRef(null)
   const floatRef = useRef(null)
 
-useEffect(() => {
-  const interval = setInterval(() => {
-    setActiveIndex((prev) => (prev + 1) % dashboards.length)
-  }, 3500)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % dashboards.length)
+    }, 3500)
 
-  return () => clearInterval(interval)
-}, [])
-
-
-useEffect(() => {
-  if (!imageRef.current) return
-
-  gsap.fromTo(
-    imageRef.current,
-    {
-      opacity: 0,
-      x:80,
-      filter: "blur(6px)",
-      scale: 1.02
-    },
-    {
-      opacity: 1,
-      x: 0,
-      filter: "blur(0px)",
-      scale: 1,
-      duration: 0.5,
-      ease: "expo.out"
-    }
-  )
-
-}, [activeIndex])
-
-useEffect(() => {
-  if (!floatRef.current) return
-
-  // const floatAnim = gsap.to(floatRef.current, {
-  //   y: -12,            // how much it floats up
-  //   duration: 3,
-  //   ease: "sine.inOut",
-  //   yoyo: true,
-  //   repeat: -1
-  // })
-
-  const floatAnim = gsap.to(floatRef.current, {
-  y: -14,
-  rotation: 0.1,
-  duration: 3,
-  ease: "sine.inOut",
-  yoyo: true,
-  repeat: -1
-})
+    return () => clearInterval(interval)
+  }, [])
 
 
-  return () => floatAnim.kill()
-}, [])
+  useEffect(() => {
+    if (!imageRef.current) return
+
+    gsap.fromTo(
+      imageRef.current,
+      {
+        opacity: 0,
+        x: 80,
+        filter: "blur(6px)",
+        scale: 1.02
+      },
+      {
+        opacity: 1,
+        x: 0,
+        filter: "blur(0px)",
+        scale: 1,
+        duration: 0.5,
+        ease: "expo.out"
+      }
+    )
+
+  }, [activeIndex])
+
+  useEffect(() => {
+    if (!floatRef.current) return
+
+    // const floatAnim = gsap.to(floatRef.current, {
+    //   y: -12,            // how much it floats up
+    //   duration: 3,
+    //   ease: "sine.inOut",
+    //   yoyo: true,
+    //   repeat: -1
+    // })
+
+    const floatAnim = gsap.to(floatRef.current, {
+      y: -14,
+      rotation: 0.1,
+      duration: 3,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1
+    })
 
 
-// useEffect(() => {
-//   const interval = setInterval(() => {
-//     setActiveIndex((prev) => (prev + 1) % dashboards.length)
-//   }, 3500) // change every 3.5s
+    return () => floatAnim.kill()
+  }, [])
 
-//   return () => clearInterval(interval)
-// }, [])
+
+  // useEffect(() => {
+  //   const interval = setInterval(() => {
+  //     setActiveIndex((prev) => (prev + 1) % dashboards.length)
+  //   }, 3500) // change every 3.5s
+
+  //   return () => clearInterval(interval)
+  // }, [])
 
 
 
@@ -124,7 +125,7 @@ useEffect(() => {
     <section id="get-started" ref={containerRef} className="relative min-h-screen flex flex-col justify-center pt-24 pb-20 overflow-hidden">
       <div className="absolute inset-0 bg-hero-glow  pointer-events-none -z-10" />
 
-    <MouseBlob />
+      <MouseBlob />
       {/* <div className="absolute top-[-200px] left-[-200px] w-[600px] h-[600px] 
                   bg-primary/30 rounded-full 
                   blur-[120px] 
@@ -141,51 +142,51 @@ useEffect(() => {
                   bg-accent/25 rounded-full 
                   blur-[100px] 
                   animate-blob-reverse" /> */}
-                   {/* Blob 1 */}
- 
+      {/* Blob 1 */}
+
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/10 rounded-full blur-3xl" />
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>
-           
-           <span className="inline-flex items-center rounded-full bg-primary/10 px-4 py-1 text-[0.83rem] font-medium text-primary ring-1 ring-primary-400/20 mb-3">
+
+            <span className="inline-flex items-center rounded-full bg-primary/10 px-4 py-1 text-[0.83rem] font-medium text-primary ring-1 ring-primary-400/20 mb-3">
               Smart Retail Platform
             </span>
             {/* <h1 ref={headlineRef} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-dark leading-[1.1] tracking-normal mb-6">
               Faster Retail with <span className="text-primary">Rapid Retailer</span> POS
             </h1> */}
 
-    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-80 leading-[1.1] tracking-normal mb-6">
-  <Typewriter
-    words={[
-      'Faster Retail with Rapid Retailer POS',
-      'Smart Inventory. Instant Billing.',
-      'Multi-store Sync. Super Fast.',
-    ]}
-    loop={0}            // 0 = infinite
-    cursor
-    cursorStyle="|"
-    cursorColor="#3B82F6"
-    typeSpeed={80}
-    deleteSpeed={50}
-    delaySpeed={2000}   // wait before deleting
-  />
-</h1>
-{/* <HeroTitle/> */}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-80 leading-[1.1] tracking-normal mb-6">
+              <Typewriter
+                words={[
+                  'Faster Retail with Rapid Retailer POS',
+                  'Smart Inventory. Instant Billing.',
+                  'Multi-store Sync. Super Fast.',
+                ]}
+                loop={0}            // 0 = infinite
+                cursor
+                cursorStyle="|"
+                cursorColor="#3B82F6"
+                typeSpeed={80}
+                deleteSpeed={50}
+                delaySpeed={2000}   // wait before deleting
+              />
+            </h1>
+            {/* <HeroTitle/> */}
             <p ref={subRef} className="text-sm sm:text-base text-slate-600 max-w-xl mb-8 leading-relaxed">
               Moving sales and inventory should never take more than a few taps. Billing, reports, and multi-store sync — built for speed and scale.
             </p>
             <div ref={ctaRef} className="flex flex-wrap gap-4 mb-12">
-             
+
               <Button as="a" href="#login" icon={ArrowUpRightFromCircle} variant='primary'>
                 Get Started
               </Button>
               <Button as="a" href="#login" icon={CalendarArrowUp} variant='outline'>
                 Book a Demo
               </Button>
-              
+
             </div>
             {/* In-hero stats + partner logos like reference */}
             <div ref={statsRowRef} className="flex flex-wrap items-center gap-8 sm:gap-12 text-slate-600">
@@ -219,14 +220,14 @@ useEffect(() => {
                 <img src={Dashboard} alt="POS Dashboard" className="rounded-lg border" />
               </div> */}
               <div className="bg-slate-50 rounded-xl border border-slate-100 overflow-hidden"  >
-  <img
-    ref={imageRef}
-    key={activeIndex}
-    src={dashboards[activeIndex]}
-    alt="POS Dashboard"
-    className="w-full h-auto object-contain will-change-transform"
-  />
-</div>
+                <img
+                  ref={imageRef}
+                  key={activeIndex}
+                  src={dashboards[activeIndex]}
+                  alt="POS Dashboard"
+                  className="w-full h-auto object-contain will-change-transform"
+                />
+              </div>
 
 
             </div>

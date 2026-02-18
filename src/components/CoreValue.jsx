@@ -2,17 +2,17 @@ import { useRef, useEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import TitleChip from './TitleChip'
-import { Zap } from 'lucide-react'
+import { BoxIcon, GemIcon, QrCode, ShieldCheckIcon,  StoreIcon, UsersIcon, Zap } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const CARDS = [
   { title: 'Lightning Fast Billing', desc: 'Check out in seconds with barcode scan, quick keys, and smart suggestions.', icon: <Zap className='text-[#b8ddff]'/> },
-  { title: 'Real-time Inventory', desc: 'Stock levels update instantly across all devices and locations.', icon: '📦' },
-  { title: 'Secure Cloud Sync', desc: 'Your data is encrypted and synced safely to the cloud.', icon: '🔒' },
-  { title: 'Multi-Branch Support', desc: 'Manage multiple stores from one dashboard with consolidated reporting.', icon: '🏪' },
-  { title: 'Role-Based Access', desc: 'Control who sees what with granular permissions for staff.', icon: '👤' },
-  { title: 'Offline Mode', desc: 'Keep selling when the internet drops; sync when you’re back online.', icon: '📡' },
+  { title: 'Real-time Inventory', desc: 'Stock levels update instantly across all devices and locations.', icon: <BoxIcon className='text-[#b8ddff]'/> },
+  { title: 'Secure Cloud Sync', desc: 'Your data is encrypted and synced safely to the cloud.', icon: <ShieldCheckIcon className='text-[#b8ddff]'/> },
+  { title: 'Multi-Branch Support', desc: 'Manage multiple stores from one dashboard with consolidated reporting.', icon: <StoreIcon className='text-[#b8ddff]'/> },
+  { title: 'Role-Based Access', desc: 'Control who sees what with granular permissions for staff.', icon: <UsersIcon className='text-[#b8ddff]'/> },
+  { title: 'QR Ordering', desc: 'Customers can scan a QR code to place orders directly from their table or device.', icon: <QrCode className='text-[#b8ddff]'/> },
 ]
 
 export default function CoreValue() {
@@ -32,7 +32,7 @@ export default function CoreValue() {
 
       cardsRef.current?.childNodes.forEach((card) => {
         card.addEventListener('mouseenter', () => {
-          gsap.to(card, { y: -6, boxShadow: '0 20px 40px -15px rgba(59, 130, 246, 0.25)', duration: 0.35, ease: 'power2.out' })
+          gsap.to(card, { y: -6, boxShadow: '0 20px 40px -15px rgba(59, 130, 246, 0.45)', duration: 0.35, ease: 'power2.out' })
           gsap.to(card.querySelector('.card-icon'), { scale: 1.1, rotation: 5, duration: 0.3 })
         })
         card.addEventListener('mouseleave', () => {
@@ -51,7 +51,7 @@ export default function CoreValue() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/10 rounded-full blur-3xl pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* <p className="text-primary font-semibold text-sm uppercase tracking-widest text-center mb-3">Our values</p> */}
-        <TitleChip title="Our values" />
+        <TitleChip title="Our values" icon={<GemIcon className="w-5 h-5 text-[#8bc7ff]" />}/>
         <h2 className="text-3xl sm:text-4xl font-bold text-center mb-4">The strategic choice for modern retail</h2>
         <p className="text-slate-200 text-center max-w-2xl mx-auto mb-16 font-light text-[0.9rem]">We’re on a mission to bring clarity to retail operations and put you in control of every sale, every store.</p>
         <div ref={cardsRef} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
