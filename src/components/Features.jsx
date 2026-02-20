@@ -49,7 +49,7 @@ export default function Features() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="features" className="py-24 bg-bg-light relative">
+    <section ref={sectionRef} id="features" className="py-24  relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <p className="text-primary font-semibold text-sm uppercase tracking-widest text-center mb-3">Features</p>
         <h2 className="text-3xl sm:text-4xl font-bold text-dark text-center mb-4">The POS you need, at your fingertips</h2>

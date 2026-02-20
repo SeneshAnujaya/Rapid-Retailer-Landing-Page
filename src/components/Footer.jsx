@@ -2,6 +2,10 @@ import { useRef, useEffect } from 'react'
 import gsap from 'gsap';
 import FooterLogo from '../assets/rapidLogoWhite.png';
 import { Twitter, Linkedin, Github, Facebook } from "lucide-react";
+import FB from '../assets/fb.png';
+import Tiktok from '../assets/tiktok.png';
+import Whatsapp from '../assets/whatsapp.png';
+import LinkedIn from '../assets/linkedin.png';
 
 
 const FOOTER_LINKS = {
@@ -37,9 +41,12 @@ const FOOTER_LINKS = {
 }
 
 const SOCIAL = [
-  { name: "Facebook", href: "#", icon: Facebook },
-  { name: "Twitter", href: "#", icon: Twitter },
-  { name: "LinkedIn", href: "#", icon: Linkedin },
+  { name: "Facebook", href: "https://www.facebook.com/rapidretailer.net", icon: FB },
+  { name: "TikTok", href: "https://www.tiktok.com/@voxxsys.international", icon: Tiktok },
+   { name: "WhatsApp", href: "https://wa.me/94777170107", icon: Whatsapp },
+   {name: "LinkedIn", href: "https://www.linkedin.com/company/voxxsysinternational/", icon: LinkedIn },
+  // { name: "Twitter", href: "#", icon: Twitter },
+  // { name: "LinkedIn", href: "#", icon: Linkedin },
   // { name: "GitHub", href: "#", icon: Github },
 ];
 
@@ -87,8 +94,9 @@ export default function Footer() {
               {SOCIAL.map((item, i) => {
                 const Icon = item.icon;
                 return (
-                  <a key={i} href={item.href} className="p-2 rounded-lg hover:bg-white/10 hover:text-[#8ec5ff] transition-colors">
-                    <Icon size={20} className=''/>
+                  <a key={i} href={item.href} target='_blank' className="p-2 rounded-lg hover:bg-white/10 hover:text-[#8ec5ff] transition-colors">
+                    {/* <Icon size={20} className=''/> */}
+                    <img src={Icon} alt={`${item.name} icon`} className="h-5 opacity-80" />
                   </a>
                 );
               })}

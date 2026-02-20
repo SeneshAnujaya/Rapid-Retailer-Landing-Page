@@ -89,13 +89,6 @@ export default function Hero() {
   useEffect(() => {
     if (!floatRef.current) return
 
-    // const floatAnim = gsap.to(floatRef.current, {
-    //   y: -12,            // how much it floats up
-    //   duration: 3,
-    //   ease: "sine.inOut",
-    //   yoyo: true,
-    //   repeat: -1
-    // })
 
     const floatAnim = gsap.to(floatRef.current, {
       y: -14,
@@ -111,18 +104,11 @@ export default function Hero() {
   }, [])
 
 
-  // useEffect(() => {
-  //   const interval = setInterval(() => {
-  //     setActiveIndex((prev) => (prev + 1) % dashboards.length)
-  //   }, 3500) // change every 3.5s
-
-  //   return () => clearInterval(interval)
-  // }, [])
 
 
 
   return (
-    <section id="get-started" ref={containerRef} className="relative min-h-screen flex flex-col justify-center pt-24 pb-20 overflow-hidden">
+    <section id="get-started" ref={containerRef} className="relative min-h-screen flex flex-col justify-center pt-24 pb-20 overflow-hidden z-10">
       <div className="absolute inset-0 bg-hero-glow  pointer-events-none -z-10" />
 
       <MouseBlob />

@@ -45,7 +45,7 @@ export default function CoreValue() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="solutions" className="py-24 bg-dark text-white relative overflow-hidden">
+    <section ref={sectionRef} id="solutions" className="py-24 bg-gradient-to-b from-dark/95 via-dark/80 to-dark/95 text-white relative overflow-hidden">
        {/* <div className="absolute inset-0 bg-gradient-to-b from-[#c8deff] via-slate-200 to-[#bcd7ff] pointer-events-none" /> */}
       <div className="absolute inset-0 bg-gradient-to-b from-dark via-[#3ba0ff52] to-dark pointer-events-none" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/10 rounded-full blur-3xl pointer-events-none" />

@@ -45,7 +45,7 @@ const brands = [
 
 const BrandSection = () => {
   return (
-    <section className="relative overflow-hidden py-12 pb-16">
+    <section className="relative overflow-hidden bg-white/30 py-12 pb-16">
       {/* Title */}
       {/* <div className="mb-10 text-center">
         <p className="text-sm font-medium text-sky-400">

@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import gsap from 'gsap'
+import { BadgeQuestionMarkIcon } from 'lucide-react'
+import TitleChip from './TitleChip'
 
 const ITEMS = [
   { q: 'Is Rapid Retailer cloud-based?', a: 'Yes. Rapid Retailer runs in the cloud so you can access your data from any device. We also support offline mode so you can keep selling when the internet is down.' },
@@ -22,9 +24,10 @@ export default function FAQ() {
   }, [openIndex])
 
   return (
-    <section className="py-24 bg-bg-light">
+    <section className="py-24 ">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="text-primary font-semibold text-sm uppercase tracking-widest text-center mb-3">FAQ</p>
+        {/* <p className="text-primary font-semibold text-sm uppercase tracking-widest text-center mb-3">FAQ</p> */}
+        <TitleChip title="FAQ" icon={<BadgeQuestionMarkIcon className="w-5 h-5" />} white={true}/>
         <h2 className="text-3xl sm:text-4xl font-bold text-dark text-center mb-4">Frequently asked questions</h2>
         <p className="text-slate-600 text-center mb-12">Quick answers to common questions.</p>
         <div className="space-y-2">

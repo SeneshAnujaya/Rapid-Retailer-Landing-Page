@@ -64,7 +64,7 @@ export default function Pricing() {
   }, [])
 
   return (
-    <section id="pricing" className="py-24 bg-white relative">
+    <section id="pricing" className="py-24  relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* <p className="text-primary font-semibold text-sm uppercase tracking-widest text-center mb-3">Pricing</p> */}
          <TitleChip title="Pricing" icon={<BadgeDollarSign className="w-5 h-5" />} white={true}/>
